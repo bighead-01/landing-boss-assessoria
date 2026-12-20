@@ -1,0 +1,5 @@
+# Troque SEUDOMINIO.com.br pelo seu domínio real
+User-agent: *
+Allow: /
+
+Sitemap: https://SEUDOMINIO.com.br/sitemap.xml

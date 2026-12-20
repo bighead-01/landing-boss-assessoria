@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    ATENÇÃO ANTES DE PUBLICAR:
+    troque "SEUDOMINIO.com.br" pelo seu domínio real.
+    Ele aparece neste arquivo (canonical, Open Graph, Twitter e dados estruturados),
+    em politica-de-privacidade.html, sitemap.xml e robots.txt.
+  -->
+  <title>Criação de Sites, Tráfego Pago e Marketplaces | Boss Assessoria</title>
+  <meta name="description" content="Sites, landing pages, anúncios no Meta e Google e gestão de marketplaces. Fale direto com Reinaldo Silva e peça seu diagnóstico gratuito.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Reinaldo Silva">
+  <meta name="theme-color" content="#0B0204">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://SEUDOMINIO.com.br/">
+
+  <!-- Compartilhamento (WhatsApp, Facebook, Instagram, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Boss Assessoria">
+  <meta property="og:title" content="Criação de Sites, Tráfego Pago e Marketplaces | Boss Assessoria">
+  <meta property="og:description" content="Sites, landing pages, anúncios no Meta e Google e gestão de marketplaces. Fale direto com Reinaldo Silva e peça seu diagnóstico gratuito.">
+  <meta property="og:url" content="https://SEUDOMINIO.com.br/">
+  <meta property="og:image" content="https://SEUDOMINIO.com.br/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Boss Assessoria: sites, anúncios e marketplaces. Diagnóstico gratuito.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Criação de Sites, Tráfego Pago e Marketplaces | Boss Assessoria">
+  <meta name="twitter:description" content="Sites, landing pages, anúncios no Meta e Google e gestão de marketplaces. Fale direto com Reinaldo Silva e peça seu diagnóstico gratuito.">
+  <meta name="twitter:image" content="https://SEUDOMINIO.com.br/assets/img/og-image.jpg">
+
+  <!-- Ícones -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Prepara o carregamento: pré-loader, animações e segurança caso o JavaScript falhe.
+       Quem pede menos movimento no celular/computador recebe a versão "calma":
+       só esmaecimentos curtos, sem pré-loader, vídeo, parallax ou repetições. -->
+  <script>
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.add('js');
+      h.classList.add('motion');
+      var calmo = false;
+      try { calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (calmo) {
+        h.classList.add('calmo');
+      } else {
+        try { if (!localStorage.getItem('boss_visitou')) h.classList.add('com-preloader'); } catch (e) {}
+      }
+      setTimeout(function () {
+        if (!window.__bossReady) h.classList.remove('js', 'motion', 'com-preloader');
+      }, 3500);
+    })(document);
+  </script>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"></noscript>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+
+  <!-- Dados estruturados para o Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://SEUDOMINIO.com.br/#negocio",
+        "name": "Boss Assessoria",
+        "description": "Criação de sites institucionais e landing pages, tráfego pago no Meta e no Google e gestão de lojas em marketplaces, com atendimento direto com Reinaldo Silva.",
+        "url": "https://SEUDOMINIO.com.br/",
+        "image": "https://SEUDOMINIO.com.br/assets/img/og-image.jpg",
+        "logo": "https://SEUDOMINIO.com.br/assets/icons/icon-512.png",
+        "telephone": "+55-21-98196-6803",
+        "priceRange": "Sob consulta",
+        "founder": { "@type": "Person", "name": "Reinaldo Silva" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rio de Janeiro",
+          "addressRegion": "RJ",
+          "addressCountry": "BR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Rio de Janeiro" },
+          { "@type": "Country", "name": "Brasil" }
+        ],
+        "sameAs": ["https://www.instagram.com/bossassessoriarj/"],
+        "knowsAbout": [
+          "Criação de sites",
+          "Landing pages",
+          "Tráfego pago",
+          "Anúncios no Meta",
+          "Google Ads",
+          "Mercado Livre",
+          "Shopee",
+          "TikTok Shop",
+          "Magalu",
+          "Amazon"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://SEUDOMINIO.com.br/#site",
+        "url": "https://SEUDOMINIO.com.br/",
+        "name": "Boss Assessoria",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://SEUDOMINIO.com.br/#negocio" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "O que é o diagnóstico gratuito?", "acceptedAnswer": { "@type": "Answer", "text": "É uma conversa pelo WhatsApp em que eu analiso o momento do seu negócio e indico por onde começar. Sem custo e sem compromisso." } },
+          { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do que o seu negócio precisa. Por isso começo pelo diagnóstico gratuito e envio uma proposta justa, pensada para caber no seu orçamento." } },
+          { "@type": "Question", "name": "Quanto tempo leva para ficar pronto?", "acceptedAnswer": { "@type": "Answer", "text": "Eu defino o prazo junto com a proposta, depois de entender o que você precisa. Assim você já sabe a data antes de começar." } },
+          { "@type": "Question", "name": "Já tentei anúncios e perdi dinheiro. Vai ser diferente?", "acceptedAnswer": { "@type": "Answer", "text": "Anúncio sem uma página preparada para receber o cliente desperdiça verba. Por isso eu conecto tudo: site, anúncio e contato. Não prometo milagre: prometo estratégia, acompanhamento e transparência." } },
+          { "@type": "Question", "name": "Atende na minha cidade ou em outros estados?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Se você estiver perto, nos encontramos pessoalmente. Se estiver em outra cidade ou estado, conversamos por vídeo." } },
+          { "@type": "Question", "name": "Preciso entender de tecnologia?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Eu cuido de toda a parte técnica e explico tudo em linguagem simples." } },
+          { "@type": "Question", "name": "Posso contratar só um dos serviços?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você pode começar só pelo site, pelos anúncios ou pelos marketplaces, e crescer a partir daí." } },
+          { "@type": "Question", "name": "E domínio, hospedagem, suporte e pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Cada projeto é diferente. Esses detalhes eu alinho com você na conversa, com tudo claro e transparente antes de você decidir." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Ícones usados na página -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.6 7.4c.3-.3.7-.3.9 0l1.1 1.6c.2.3.2.7-.1 1l-.6.6c.5 1.1 1.4 2 2.5 2.6l.6-.6c.3-.3.7-.3 1-.1l1.6 1.1c.3.2.3.6 0 .9l-.8.9c-.5.5-1.3.7-2 .4-2.3-.9-4.1-2.7-5-5-.3-.7-.1-1.5.4-2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.5c0 4.3-3 7.8-7 9.5-4-1.7-7-5.2-7-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.6" cy="9.4" r="2.4"/><path d="M16 14.3c2.3.2 4 1.8 4.6 4.3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3z"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><path d="m9 14.5 2 2 4-4"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7.5 7.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></g></symbol>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Pré-loader (só na primeira visita) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <span class="preloader__glow"></span>
+      <span class="preloader__logo"><img src="assets/img/logo-boss.webp" width="180" height="180" alt=""></span>
+    </div>
+    <span class="preloader__pct" id="preloader-pct">0%</span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Boss Assessoria, voltar ao início">
+        <img src="assets/icons/marca-b.webp" width="36" height="36" alt="">
+        <span class="brand__name">Boss <span>Assessoria</span></span>
+      </a>
+      <a class="btn btn--wa btn--sm" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" aria-label="Diagnóstico gratuito pelo WhatsApp">
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span class="btn__label" aria-hidden="true">Diagnóstico gratuito</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <picture>
+          <source media="(min-width: 900px)" srcset="assets/img/hero-desktop.webp" width="1920" height="1080">
+          <img class="hero__poster" src="assets/img/hero-mobile.webp" width="720" height="1280" alt="Reinaldo Silva, da Boss Assessoria, sorrindo diante de telas de sites e anúncios" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+               data-src-desktop="assets/video/hero-desktop.mp4" data-src-mobile="assets/video/hero-mobile.mp4"></video>
+        <span class="hero__shade" aria-hidden="true"></span>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__text">
+          <!-- Coreografia: linha = decoração (só aparece) · título = protagonista · texto e botão = apoio -->
+          <p class="eyebrow" data-hero style="--dur:0.4s;--rise:0px">Sites • Anúncios • Marketplaces</p>
+          <h1 class="hero__title" id="hero-title" data-hero style="--dur:0.6s;--rise:12px">Seu negócio merece ser visto, lembrado e escolhido.</h1>
+          <p class="hero__lead" data-hero style="--delay:100ms;--rise:8px">Eu crio seu site, coloco seus anúncios para trazer clientes e organizo suas vendas nos marketplaces. Tudo com um só profissional, falando direto com você.</p>
+          <div class="cta" data-hero style="--delay:180ms;--rise:6px">
+            <a class="btn btn--wa btn--lg" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+            </a>
+            <p class="cta__note">Resposta direta comigo • Sem compromisso</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SITE PRÓPRIO -->
+    <section class="section own" id="site-proprio" aria-labelledby="own-title">
+      <span class="own__glow" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Seu site, sua regra</p>
+          <h2 id="own-title">Suas redes são ótimas. <em>Seu site é seu.</em></h2>
+          <p class="section-lead">Quando o algoritmo muda ou a conta cai, você perde o alcance e os clientes junto. Com site próprio, sua presença fica sob o seu controle e pode ser encontrada por quem já está procurando você no Google.</p>
+        </header>
+
+        <div class="types">
+          <div data-reveal>
+            <article class="type-card">
+              <span class="type-card__icon" aria-hidden="true"><svg><use href="#i-home"/></svg></span>
+              <h3>Site Institucional</h3>
+              <p>A casa digital do seu negócio. Apresenta quem você é, o que oferece e passa a confiança que o cliente procura antes de fechar.</p>
+            </article>
+          </div>
+          <div data-reveal style="--delay:90ms">
+            <article class="type-card">
+              <span class="type-card__icon" aria-hidden="true"><svg><use href="#i-target"/></svg></span>
+              <h3>Landing Page</h3>
+              <p>Uma página com um único objetivo: transformar visitante em cliente. Ideal para divulgar uma oferta, um serviço ou campanha.</p>
+            </article>
+          </div>
+        </div>
+
+        <ul class="benefits" role="list">
+          <li class="benefit" data-reveal>
+            <span class="benefit__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
+            <div><h3>Seja encontrado.</h3><p>Com um site, seu negócio pode aparecer no Google para quem procura o que você faz.</p></div>
+          </li>
+          <li class="benefit" data-reveal style="--delay:80ms">
+            <span class="benefit__icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+            <div><h3>Passe credibilidade.</h3><p>O cliente confere antes de contratar, e um site profissional fecha essa dúvida.</p></div>
+          </li>
+          <li class="benefit" data-reveal style="--delay:140ms">
+            <span class="benefit__icon" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
+            <div><h3>Seja dono da sua audiência.</h3><p>Seus clientes e contatos não dependem de uma rede social.</p></div>
+          </li>
+          <li class="benefit" data-reveal style="--delay:180ms">
+            <span class="benefit__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+            <div><h3>Atenda 24 horas.</h3><p>Seu site apresenta seu negócio e leva o cliente ao seu WhatsApp a qualquer hora.</p></div>
+          </li>
+        </ul>
+
+        <div class="vs" data-observe>
+          <div class="vs__col vs__col--before">
+            <h3>Só com Instagram</h3>
+            <ul role="list">
+              <li><svg aria-hidden="true"><use href="#i-x"/></svg>Depende do algoritmo</li>
+              <li><svg aria-hidden="true"><use href="#i-x"/></svg>Perfil igual ao de todo mundo</li>
+              <li><svg aria-hidden="true"><use href="#i-x"/></svg>Cliente precisa rolar para achar o que quer</li>
+              <li><svg aria-hidden="true"><use href="#i-x"/></svg>Risco de perder a conta</li>
+            </ul>
+          </div>
+          <span class="vs__badge" aria-hidden="true">VS</span>
+          <div class="vs__col vs__col--after">
+            <h3>Com site próprio</h3>
+            <ul role="list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Você controla a mensagem</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Visual com a identidade do seu negócio</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tudo claro, com um caminho até o contato</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Presença sua, que ninguém tira</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-cta" data-reveal>
+          <a class="btn btn--wa" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVIÇOS -->
+    <section class="section services" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">O caminho completo</p>
+          <h2 id="services-title">Do primeiro clique à venda, <em>tudo conectado.</em></h2>
+          <p class="section-lead">Não são três serviços soltos. São três peças que trabalham juntas para o seu negócio aparecer, atrair e vender.</p>
+        </header>
+
+        <ol class="flow" role="list" data-observe>
+          <li class="service" data-reveal>
+            <span class="service__num" aria-hidden="true">01</span>
+            <article class="service__card" data-tilt>
+              <div class="service__media media--zoom">
+                <img src="assets/img/servico-sites-600.webp"
+                     srcset="assets/img/servico-sites-600.webp 600w, assets/img/servico-sites-1024.webp 1024w"
+                     sizes="(min-width: 1200px) 360px, (min-width: 900px) 30vw, 88vw"
+                     width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="Notebook e celular exibindo um site profissional em tons de preto e vermelho">
+              </div>
+              <div class="service__body">
+                <h3>Sites e Landing Pages</h3>
+                <p class="service__tag">Sua base própria.</p>
+                <p>Site institucional ou landing page profissional, com a identidade do seu negócio e um caminho claro até o seu WhatsApp.</p>
+              </div>
+            </article>
+          </li>
+          <li class="service" data-reveal style="--delay:110ms">
+            <span class="service__num" aria-hidden="true">02</span>
+            <article class="service__card" data-tilt>
+              <div class="service__media media--wipe">
+                <img src="assets/img/servico-trafego-600.webp"
+                     srcset="assets/img/servico-trafego-600.webp 600w, assets/img/servico-trafego-1024.webp 1024w"
+                     sizes="(min-width: 1200px) 360px, (min-width: 900px) 30vw, 88vw"
+                     width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="Celular com um anúncio em rede social e um gráfico de crescimento levando pessoas até o negócio">
+              </div>
+              <div class="service__body">
+                <h3>Tráfego Pago</h3>
+                <p class="service__tag">Leve as pessoas certas até ela.</p>
+                <p>Anúncios no Meta (Facebook e Instagram) e no Google, para colocar seu negócio na frente de quem já procura o que você oferece.</p>
+                <ul class="platforms" role="list" aria-label="Plataformas de anúncios">
+                  <li>Meta</li>
+                  <li style="--chip:90ms">Google</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li class="service" data-reveal style="--delay:190ms">
+            <span class="service__num" aria-hidden="true">03</span>
+            <article class="service__card" data-tilt>
+              <div class="service__media media--rise">
+                <img src="assets/img/servico-marketplaces-600.webp"
+                     srcset="assets/img/servico-marketplaces-600.webp 600w, assets/img/servico-marketplaces-1024.webp 1024w"
+                     sizes="(min-width: 1200px) 360px, (min-width: 900px) 30vw, 88vw"
+                     width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="Celular com vitrine de loja virtual, caixas de entrega e carrinho de compras">
+              </div>
+              <div class="service__body">
+                <h3>Marketplaces</h3>
+                <p class="service__tag">Venda onde o cliente já compra.</p>
+                <p>Cadastro, anúncios, gestão da loja e otimização, para você vender nas vitrines que já têm milhões de visitantes.</p>
+                <ul class="platforms" role="list" aria-label="Marketplaces atendidos">
+                  <li>Mercado Livre</li>
+                  <li style="--chip:90ms">Shopee</li>
+                  <li style="--chip:160ms">TikTok Shop</li>
+                  <li style="--chip:210ms">Magalu</li>
+                  <li style="--chip:240ms">Amazon</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ol>
+
+        <p class="audience" data-reveal>Para <strong>negócios locais</strong>, <strong>profissionais liberais</strong>, <strong>profissionais de beleza</strong> e <strong>criadores de conteúdo</strong>.</p>
+
+        <div class="services__close" data-reveal>
+          <p class="services__close-title">Não sabe por onde começar?</p>
+          <p>No diagnóstico gratuito, eu analiso o seu momento e te mostro qual desses caminhos faz mais sentido agora.</p>
+          <a class="btn btn--wa" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUEM ESTÁ POR TRÁS -->
+    <section class="section about" id="sobre" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <header class="about__head" data-reveal>
+          <p class="eyebrow">Quem está por trás</p>
+          <h2 id="about-title">Prazer, eu sou <em>Reinaldo Silva.</em></h2>
+        </header>
+
+        <div class="about__media" data-reveal data-counters>
+          <div class="about__photo">
+            <img src="assets/img/reinaldo-600.webp"
+                 srcset="assets/img/reinaldo-600.webp 600w, assets/img/reinaldo-1000.webp 1000w"
+                 sizes="(min-width: 900px) 460px, 92vw"
+                 width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="Reinaldo Silva, da Boss Assessoria, de camiseta vermelha olhando para a câmera"
+                 data-parallax data-speed="0.12" data-max="30">
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat__num"><span class="stat__plus">+</span><span data-count="20">20</span></span>
+              <span class="stat__label">anos no varejo</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num"><span class="stat__plus">+</span><span data-count="5">5</span></span>
+              <span class="stat__label">anos no digital</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__body">
+          <div class="about__copy" data-reveal style="--delay:80ms">
+            <p>Foram mais de 20 anos no varejo, atendendo de frente e vendo na prática o que faz um cliente escolher um negócio e ignorar outro.</p>
+            <p>Há mais de 5 anos, percebi uma verdade que mudou minha carreira: hoje, quem tem um negócio, seja ele qual for, precisa estar no digital, ou fica invisível para quem decide pelo celular.</p>
+            <p>Uni a experiência de quem sempre vendeu com a paixão que sempre tive por tecnologia. Na Boss Assessoria, cuido da sua presença online de ponta a ponta: site, anúncios e vendas nos marketplaces.</p>
+            <p class="about__mission">Minha missão é fazer o seu negócio crescer, aparecer e ser escolhido.</p>
+          </div>
+          <blockquote class="quote" data-reveal style="--delay:120ms">
+            <p>“Seu negócio já é bom. Falta o mundo saber.”</p>
+          </blockquote>
+          <p class="signature" data-reveal style="--delay:150ms;--rise:0px">
+            <span class="signature__name">Reinaldo Silva</span>
+            <span class="signature__role">Boss Assessoria</span>
+          </p>
+          <div class="section-cta section-cta--left" data-reveal style="--delay:170ms">
+            <a class="btn btn--wa" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMO FUNCIONA -->
+    <section class="section how" id="como-funciona" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="how-title">Simples, claro e <em>direto ao ponto.</em></h2>
+          <p class="section-lead">Do primeiro contato à entrega, você sabe exatamente o que vem a seguir.</p>
+        </header>
+
+        <ol class="steps" role="list" data-observe>
+          <li class="step" style="--delay:120ms">
+            <span class="step__icon" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3>Diagnóstico gratuito</h3>
+            <p>Você me chama no WhatsApp e eu analiso o momento do seu negócio, sem compromisso.</p>
+          </li>
+          <li class="step" style="--delay:300ms">
+            <span class="step__icon" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3>Proposta sob medida</h3>
+            <p>Envio uma proposta justa, pensada para caber no seu orçamento.</p>
+          </li>
+          <li class="step" style="--delay:440ms">
+            <span class="step__icon" aria-hidden="true"><svg><use href="#i-video"/></svg></span>
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3>Conversa para alinhar</h3>
+            <p>Se você estiver perto, nos encontramos pessoalmente. Se estiver em outra cidade ou estado, conversamos por vídeo.</p>
+          </li>
+          <li class="step" style="--delay:540ms">
+            <span class="step__icon" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3>Prazo e entrega</h3>
+            <p>Com tudo alinhado, eu defino o prazo e começo a trabalhar. Você acompanha tudo falando direto comigo.</p>
+          </li>
+        </ol>
+
+        <div class="section-cta" data-reveal>
+          <a class="btn btn--wa" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERGUNTAS FREQUENTES -->
+    <section class="section faq" id="perguntas" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="section-head faq__head" data-reveal>
+          <p class="eyebrow">Dúvidas</p>
+          <h2 id="faq-title">Perguntas <em>frequentes</em></h2>
+        </header>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq__item">
+            <summary><span>O que é o diagnóstico gratuito?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>É uma conversa pelo WhatsApp em que eu analiso o momento do seu negócio e indico por onde começar. Sem custo e sem compromisso.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Quanto custa?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Depende do que o seu negócio precisa. Por isso começo pelo diagnóstico gratuito e envio uma proposta justa, pensada para caber no seu orçamento.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Quanto tempo leva para ficar pronto?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Eu defino o prazo junto com a proposta, depois de entender o que você precisa. Assim você já sabe a data antes de começar.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Já tentei anúncios e perdi dinheiro. Vai ser diferente?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Anúncio sem uma página preparada para receber o cliente desperdiça verba. Por isso eu conecto tudo: site, anúncio e contato. Não prometo milagre: prometo estratégia, acompanhamento e transparência.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Atende na minha cidade ou em outros estados?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Sim. Se você estiver perto, nos encontramos pessoalmente. Se estiver em outra cidade ou estado, conversamos por vídeo.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Preciso entender de tecnologia?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Não. Eu cuido de toda a parte técnica e explico tudo em linguagem simples.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Posso contratar só um dos serviços?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Sim. Você pode começar só pelo site, pelos anúncios ou pelos marketplaces, e crescer a partir daí.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>E domínio, hospedagem, suporte e pagamento?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Cada projeto é diferente. Esses detalhes eu alinho com você na conversa, com tudo claro e transparente antes de você decidir.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHAMADA FINAL -->
+    <section class="final" id="contato" aria-labelledby="final-title" data-hide-float>
+      <span class="final__glow" aria-hidden="true" data-parallax data-speed="0.22" data-max="40"></span>
+      <div class="container final__inner">
+        <h2 id="final-title" data-reveal>Seu negócio já é bom. <em>Agora é hora de o mundo saber.</em></h2>
+        <p class="final__lead" data-reveal style="--delay:80ms;--rise:8px">Chame no WhatsApp, receba seu diagnóstico gratuito e descubra o melhor primeiro passo para o seu negócio crescer no digital.</p>
+        <div class="cta" data-reveal style="--delay:140ms;--rise:6px">
+          <a class="btn btn--wa btn--lg" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span class="lbl-long">Quero meu diagnóstico gratuito</span><span class="lbl-short">Diagnóstico gratuito</span><span class="sr-only"> pelo WhatsApp</span>
+          </a>
+          <p class="cta__note">Resposta direta comigo • Sem compromisso</p>
+        </div>
+        <p class="final__sign" data-reveal style="--delay:200ms;--rise:0px" aria-hidden="true">Reinaldo Silva</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-hide-float>
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand" href="#inicio" aria-label="Boss Assessoria, voltar ao início">
+          <img src="assets/icons/marca-b.webp" width="36" height="36" alt="" loading="lazy">
+          <span class="brand__name">Boss <span>Assessoria</span></span>
+        </a>
+        <ul class="footer__links" role="list">
+          <li>
+            <a href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>(21) 98196-6803
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/bossassessoriarj/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig"/></svg>@bossassessoriarj
+            </a>
+          </li>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer__legal">
+        <p>As marcas citadas pertencem aos seus respectivos donos.</p>
+        <p>© 2027 - Boss Assessoria - Todos os Direitos Reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp (celular) -->
+  <a class="wa-float" href="https://wa.me/5521981966803?text=Ol%C3%A1%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" aria-label="Diagnóstico gratuito pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <!-- Aviso de cookies: só aparece se o Pixel da Meta ou a tag do Google forem configurados em js/script.js -->
+  <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Uso cookies de medição para entender de onde vêm os contatos e melhorar meus anúncios. Você escolhe. <a href="politica-de-privacidade.html">Saiba mais</a></p>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn" data-consent="recusar">Recusar</button>
+      <button type="button" class="cookie__btn cookie__btn--ok" data-consent="aceitar">Aceitar</button>
+    </div>
+  </div>
+</body>
+</html>

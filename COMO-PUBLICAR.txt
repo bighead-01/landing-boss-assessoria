@@ -1,0 +1,66 @@
+COMO PUBLICAR A PÁGINA DA BOSS ASSESSORIA
+==========================================
+
+1. O QUE ENVIAR
+   Envie TODO o conteúdo da pasta "boss-assessoria" para a pasta pública
+   da sua hospedagem (normalmente "public_html").
+   O arquivo index.html precisa ficar na raiz, assim:
+
+     public_html/
+       index.html
+       politica-de-privacidade.html
+       favicon.ico
+       robots.txt
+       sitemap.xml
+       site.webmanifest
+       css/
+       js/
+       assets/
+
+   Não envie os arquivos que estão fora da pasta "boss-assessoria"
+   (o zip da Skill e este guia): eles não fazem parte do site.
+
+   Esta é a versão remodelada com a Skill de Emil Kowalski (movimentos).
+   A versão anterior continua intacta em
+   Downloads\Documentos-Boss-assessoria\boss-assessoria, caso queira voltar.
+
+
+2. ANTES DE ENVIAR: TROQUE O DOMÍNIO
+   Abra os 4 arquivos abaixo no Bloco de Notas, use "Substituir" (Ctrl+H)
+   e troque  SEUDOMINIO.com.br  pelo seu domínio real (sem "www", se o seu
+   site abre sem "www"):
+
+     index.html
+     politica-de-privacidade.html
+     robots.txt
+     sitemap.xml
+
+
+3. DEPOIS DE PUBLICAR: CONFIRA
+   - Abra o site no celular e no computador.
+   - Clique em um botão de WhatsApp e veja se a conversa abre com a mensagem pronta.
+   - Mande o link para você mesmo no WhatsApp: deve aparecer a imagem de prévia.
+   - No Google Search Console, cadastre o domínio e envie o sitemap:
+     https://SEUDOMINIO.com.br/sitemap.xml
+
+
+4. MEDIÇÃO (OPCIONAL): PIXEL DA META E GOOGLE
+   Abra js/script.js e, logo no começo, preencha:
+
+     metaPixelId: 'SEU_NUMERO_DO_PIXEL',
+     googleTagId: 'G-XXXXXXXXXX'
+
+   Com esses campos vazios, nada é medido e o aviso de cookies não aparece.
+   Com algum preenchido, o aviso aparece e a medição só começa depois que
+   o visitante clicar em "Aceitar". O clique no WhatsApp é registrado como
+   "Contact" (Meta) e "generate_lead" (Google).
+
+
+5. POLÍTICA DE PRIVACIDADE
+   O texto de politica-de-privacidade.html é uma base.
+   Leia e ajuste ao que você realmente usa antes de publicar.
+
+
+6. PARA TROCAR TEXTOS
+   Todos os textos estão em index.html. Procure a frase com Ctrl+F e edite
+   só o texto entre as tags, sem apagar os sinais < >.

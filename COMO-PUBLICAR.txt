@@ -9,10 +9,10 @@ COMO PUBLICAR A PÁGINA DA BOSS ASSESSORIA
      public_html/
        index.html
        politica-de-privacidade.html
-       favicon.ico
        robots.txt
        sitemap.xml
        site.webmanifest
+       favicon.ico
        css/
        js/
        assets/
@@ -20,7 +20,7 @@ COMO PUBLICAR A PÁGINA DA BOSS ASSESSORIA
    Não envie os arquivos que estão fora da pasta "boss-assessoria"
    (o zip da Skill e este guia): eles não fazem parte do site.
 
-   Esta é a versão remodelada com a Skill de Emil Kowalski (movimentos).
+   Esta é a versão cinematográfica (animações com GSAP, carregado pela internet).
    A versão anterior continua intacta em
    Downloads\Documentos-Boss-assessoria\boss-assessoria, caso queira voltar.
 

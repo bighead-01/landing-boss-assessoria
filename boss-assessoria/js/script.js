@@ -361,7 +361,7 @@
     });
 
     heads('.own__head');
-    device(mm);
+    showcase(mm);
     $$('.kind').forEach(function (k) {
       G.timeline({ scrollTrigger: once(k) })
         .from($('.kind__icon', k), { scale: 0, rotation: -200, duration: 1.1, ease: 'elastic.out(1, 0.6)' })
@@ -398,23 +398,119 @@
     if ($('.lead', head)) t.from($('.lead', head), { y: 30, autoAlpha: 0 }, 0.45);
   }
 
-  /* ---------- Celular que se transforma em site ---------- */
-  function device(mm) {
-    function build(trigger) {
-      var tiles = $$('.device__tiles rect'), bars = $$('.device__bar');
-      var t = G.timeline({ defaults: { ease: 'power2.inOut', duration: 1 }, scrollTrigger: trigger });
-      t.from('.device', { rotationY: -38, rotationX: 12, rotation: -7, scale: 0.86, duration: 1.7 }, 0)
-        .from('.device__body', { attr: { x: 180, y: 10, width: 200, height: 440, rx: 36 } }, 0.2)
-        .from('.device__dot', { attr: { cx: 222, cy: 74, r: 24 } }, 0.2)
-        .from(bars[0], { attr: { x: 262, y: 60, width: 92 } }, 0.2)
-        .from(bars[1], { attr: { x: 262, y: 82, width: 60 } }, 0.2)
-        .from('.device__chrome circle', { attr: { r: 0 }, stagger: 0.08, duration: 0.4 }, 1.1);
-      tiles.forEach(function (r, i) {
-        t.from(r, { attr: { x: 194 + (i % 3) * 59, y: 150 + Math.min(2, Math.floor(i / 3)) * 59, width: 54, height: 54, rx: 8 } }, 0.25 + i * 0.05);
-      });
+  /* ---------- Vitrine: um site de demonstração rolando dentro da janela ----------
+     A página de dentro anda sozinha, de parada em parada, como alguém navegando.
+     As cenas dela seguem a posição dessa rolagem, e a janela inclina com a velocidade.
+     Só roda enquanto está na tela. */
+  function showcase(mm) {
+    var root = $('.own__visual'), view = $('.demo__view', root), page = $('.cv', root), thumb = $('.demo__thumb', root);
+    var state = { y: 0 }, lastY = 0, vh = 0, max = 0, run = null, on = false, acts = [];
+
+    /* Entrada: a janela chega girada e se endireita conforme a pessoa rola */
+    function enter(trigger) {
+      G.from('.demo', { rotationY: -34, rotationX: 16, rotation: -6, scale: 0.8, ease: 'power2.out', scrollTrigger: trigger });
     }
-    mm.add(WIDE, function () { build({ trigger: '.own__visual', start: 'top 75%', endTrigger: '.own__body', end: 'center 55%', scrub: 0.8 }); });
-    mm.add(COMPACT, function () { build({ trigger: '.own__visual', start: 'top 78%', end: 'top 14%', scrub: 0.6 }); });
+    mm.add(WIDE, function () { enter({ trigger: root, start: 'top 90%', end: 'top 30%', scrub: 0.8 }); });
+    mm.add(COMPACT, function () { enter({ trigger: root, start: 'top 95%', end: 'top 40%', scrub: 0.6 }); });
+
+    /* Cena interna: vai de 0 a 1 enquanto o topo do elemento sobe de a até b (1 = base da janela, 0 = topo) */
+    function act(el, a, b, fill) {
+      if (typeof el === 'string') el = $(el, root);
+      var t = G.timeline({ paused: true, defaults: { ease: 'none', duration: 1 } });
+      fill(t, el);
+      acts.push({ el: el, a: a, b: b, t: t });
+    }
+    act('.cv-hero', 0, -1, function (t) {
+      t.fromTo('.cv-hero__text', { y: 0, opacity: 1 }, { y: 90, opacity: 0 }, 0)
+        .fromTo('.cv-orb', { y: 0, scale: 1 }, { y: 70, scale: 1.35 }, 0);
+    });
+    $$('.cv-day__card', root).forEach(function (card, i) {
+      act(card, 1.05, 0.62, function (t) {
+        t.fromTo(card, { y: 70 + i * 26, rotation: i % 2 ? 7 : -7, scale: 0.86, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, ease: 'power2.out' });
+      });
+    });
+    act('.cv-hub__stack', 0.85, 0.36, function (t, el) {
+      var layers = $$('.cv-hub__layer', el);
+      t.fromTo(layers, { y: function (i) { return (i - 1.5) * el.offsetHeight * 0.148; } }, { y: 0, ease: 'power2.inOut' }, 0)
+        .fromTo($$('em', el), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: { each: 0.1, from: 'end' } }, 0.3);
+    });
+    act('.cv-app__grid', 1, 0.36, function (t, el) {
+      t.fromTo($$('.cv-app__card', el), { y: 60, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.12 }, 0)
+        .fromTo($$('.cv-app__rows b', el), { x: 0 }, { x: 14, duration: 0.18, stagger: 0.14 }, 0.45)
+        .fromTo($$('.cv-app__rows u', el), { opacity: 0 }, { opacity: 1, duration: 0.18, stagger: 0.14 }, 0.45);
+    });
+    act('.cv-app__week', 0.98, 0.62, function (t, el) {
+      t.fromTo($$('b', el), { scaleY: 0.06 }, { scaleY: function (i, b) { return +b.parentNode.style.getPropertyValue('--v'); }, ease: 'back.out(1.6)', stagger: 0.12 });
+    });
+    act('.cv-end__word', 1.1, 0.6, function (t, el) { t.fromTo(el, { yPercent: 70, scale: 0.8 }, { yPercent: 0, scale: 1, ease: 'power2.out' }); });
+
+    /* Anéis do Hub: os ícones giram ao redor e continuam em pé */
+    var spin = G.timeline({ paused: true, repeat: -1, defaults: { ease: 'none', duration: 26 } });
+    $$('.cv-orb__ring', root).forEach(function (ring, i) {
+      var turn = i ? -360 : 360;
+      spin.fromTo(ring, { rotation: 0 }, { rotation: turn }, 0).fromTo($$('b', ring), { rotation: 0 }, { rotation: -turn }, 0);
+    });
+
+    var tilt = G.quickTo('.demo__win', 'rotationX', { duration: 0.5 });
+    var trail = $$('.demo__echo', root).map(function (e, i) { return G.quickTo(e, 'y', { duration: 0.55 + i * 0.12 }); });
+    var rest = [-25, -13];
+    G.set('.demo__win', { transformPerspective: 1100 });
+
+    function paint() {
+      var v = G.utils.clamp(-1, 1, (state.y - lastY) / (vh * 0.035 * Math.max(0.5, G.ticker.deltaRatio())));
+      lastY = state.y;
+      G.set(page, { y: -state.y });
+      G.set(thumb, { y: max ? state.y / max * (vh * 0.78 - 8) : 0 });
+      acts.forEach(function (s) { s.t.progress(clamp01((state.y - s.from) / (s.to - s.from))); });
+      tilt(v * 7);
+      trail.forEach(function (go, i) { go(rest[i] - v * (i ? 12 : 22)); });
+    }
+    function pageTop(el) { for (var y = 0; el && el !== page; el = el.offsetParent) y += el.offsetTop; return y; }
+
+    function build() {
+      if (!view.clientHeight) return;
+      var at = run ? run.progress() : 0;
+      if (run) run.kill();
+      vh = view.clientHeight;
+      max = page.offsetHeight - vh;
+      acts.forEach(function (s) {
+        var top = pageTop(s.el);
+        s.to = Math.min(max, top - s.b * vh);
+        s.from = Math.min(s.to - 1, top - s.a * vh);
+        s.t.invalidate();
+      });
+      /* paradas: o começo de cada parte e, se ela for mais alta que a janela, também o fim */
+      var stops = [];
+      function stop(y) {
+        y = Math.round(G.utils.clamp(0, max, y));
+        if (y - (stops.length ? stops[stops.length - 1] : 0) > vh * 0.12) stops.push(y);
+      }
+      $$('.cv__sec', page).slice(1).forEach(function (s) { stop(s.offsetTop); stop(s.offsetTop + s.offsetHeight - vh); });
+      stop(max);
+
+      state.y = 0;
+      run = G.timeline({ paused: true, repeat: -1, onUpdate: paint });
+      run.to({}, { duration: 1.1 });
+      stops.forEach(function (y, i) {
+        var d = (y - (i ? stops[i - 1] : 0)) / vh;
+        run.to(state, { y: y, duration: 0.7 + d * 0.9, ease: 'power2.inOut' }).to({}, { duration: 0.75 });
+      });
+      run.to({}, { duration: 0.6 }).to(state, { y: 0, duration: 1.9, ease: 'power3.inOut' });
+      run.progress(at);
+      lastY = state.y;
+      paint();
+      run.paused(!on);
+    }
+    build();
+    if (window.ResizeObserver) new ResizeObserver(function () { if (view.clientHeight !== vh || page.offsetHeight - vh !== max) build(); }).observe(page.parentNode);
+    else window.addEventListener('resize', build);
+
+    ST.create({
+      trigger: root, start: 'top bottom', end: 'bottom top',
+      onToggle: function (s) { on = s.isActive; run.paused(!on); spin.paused(!on); },
+      /* a rolagem da pessoa também empurra a página da janela */
+      onUpdate: function (s) { G.fromTo(run, { timeScale: G.utils.clamp(1, 2.4, Math.abs(s.getVelocity()) / 700) }, { timeScale: 1, duration: 0.9, overwrite: true }); }
+    });
   }
 
   /* ---------- Serviços ---------- */

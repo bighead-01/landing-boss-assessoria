@@ -150,6 +150,14 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m7.5 7.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <!-- Ícones do site de demonstração -->
+    <symbol id="o-mark" viewBox="0 0 24 24"><path d="M4 20V11.5a8 8 0 0 1 16 0V20M9 20v-8a3 3 0 0 1 6 0v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="o-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></g></symbol>
+    <symbol id="o-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 14-11 14-2 0-3-1-3-3 1-4 4-6 8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="o-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="o-lamp" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M9 17c0-2.2-3-3.4-3-7a6 6 0 0 1 12 0c0 3.6-3 4.8-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="o-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="o-temp" viewBox="0 0 24 24"><path d="M10 14V5.5a2 2 0 0 1 4 0V14a4 4 0 1 1-4 0zM12 10v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -247,7 +255,7 @@
       <div class="marquee__track"><span>Sites</span><i></i><span>Landing Pages</span><i></i><span>Anúncios no Google</span><i></i><span>Anúncios no Instagram</span><i></i><span>Lojas em Marketplaces</span><i></i><span>Diagnóstico Gratuito</span><i></i><span>Sites</span><i></i><span>Landing Pages</span><i></i><span>Anúncios no Google</span><i></i><span>Anúncios no Instagram</span><i></i><span>Lojas em Marketplaces</span><i></i><span>Diagnóstico Gratuito</span><i></i></div>
     </div>
 
-    <!-- 2. SITE PRÓPRIO: o celular vira site conforme a página rola -->
+    <!-- 2. SITE PRÓPRIO: um site de demonstração rola sozinho dentro da janela -->
     <section class="section own" id="site-proprio" aria-labelledby="own-title">
       <div class="container own__grid">
         <header class="head own__head">
@@ -256,30 +264,67 @@
           <p class="lead">Se a conta cai ou o algoritmo muda, você perde o contato com quem te seguia. O site continua no ar, e quem pesquisa no Google pode chegar até ele.</p>
         </header>
 
-        <div class="own__visual" aria-hidden="true">
-          <svg class="device" viewBox="0 0 560 460">
-            <defs>
-              <linearGradient id="dv-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34101A"/><stop offset="1" stop-color="#14050A"/></linearGradient>
-              <linearGradient id="dv-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8101E"/><stop offset="1" stop-color="#5A0912"/></linearGradient>
-            </defs>
-            <rect class="device__body" x="10" y="50" width="540" height="360" rx="18" fill="url(#dv-body)" stroke="#E3B45C" stroke-opacity=".55" stroke-width="2"/>
-            <g class="device__chrome" fill="#BDB0AC"><circle cx="486" cy="78" r="4"/><circle cx="504" cy="78" r="4"/><circle cx="522" cy="78" r="4"/></g>
-            <circle class="device__dot" cx="42" cy="78" r="10" fill="#E3B45C"/>
-            <rect class="device__bar" x="62" y="73" width="70" height="10" rx="5" fill="#F5E9DA"/>
-            <rect class="device__bar" x="330" y="75" width="120" height="6" rx="3" fill="#BDB0AC" fill-opacity=".6"/>
-            <g class="device__tiles">
-              <rect x="30" y="104" width="500" height="150" rx="10" fill="url(#dv-hero)"/>
-              <rect x="54" y="134" width="250" height="22" rx="6" fill="#F5E9DA"/>
-              <rect x="54" y="166" width="170" height="22" rx="6" fill="#E3B45C"/>
-              <rect x="54" y="204" width="120" height="30" rx="15" fill="#FF2A2A"/>
-              <rect x="30" y="272" width="156" height="84" rx="10" fill="#4A1620"/>
-              <rect x="202" y="272" width="156" height="84" rx="10" fill="#4A1620"/>
-              <rect x="374" y="272" width="156" height="84" rx="10" fill="#4A1620"/>
-              <rect x="30" y="370" width="110" height="10" rx="5" fill="#BDB0AC"/>
-              <rect x="202" y="370" width="110" height="10" rx="5" fill="#BDB0AC"/>
-              <rect x="374" y="370" width="110" height="10" rx="5" fill="#BDB0AC"/>
-            </g>
-          </svg>
+        <div class="own__visual" aria-hidden="true" data-nosnippet>
+          <div class="demo">
+            <i class="demo__echo"></i><i class="demo__echo"></i>
+            <div class="demo__win">
+              <div class="demo__bar"><i></i><i></i><i></i><span><svg><use href="#o-lock"/></svg>casavix.exemplo</span></div>
+              <div class="demo__view">
+                <!-- Site de demonstração: a marca Casavix não existe -->
+                <div class="cv">
+                  <div class="cv__sec cv-hero">
+                    <div class="cv__nav"><span class="cv__logo"><svg><use href="#o-mark"/></svg>casavix</span><span class="cv__links"><span>Produto</span><span>Recursos</span><span>Ajuda</span></span><span class="cv__buy">Comprar</span></div>
+                    <div class="cv-hero__text">
+                      <div class="cv__h">A casa que entende você.</div>
+                      <div class="cv__p">Luz, clima e segurança trabalhando juntos, sem você pedir.</div>
+                      <span class="cv__btn">Conhecer o Hub</span>
+                    </div>
+                    <div class="cv-orb">
+                      <div class="cv-orb__ring"><b><svg><use href="#o-lamp"/></svg></b></div>
+                      <div class="cv-orb__ring"><b><svg><use href="#o-temp"/></svg></b><b><svg><use href="#o-lock"/></svg></b></div>
+                      <div class="cv-orb__hub"><svg><use href="#o-mark"/></svg></div>
+                    </div>
+                  </div>
+
+                  <div class="cv__sec cv-day">
+                    <div class="cv__h">O dia inteiro no automático.</div>
+                    <div class="cv-day__list">
+                      <div class="cv-day__card"><svg><use href="#o-sun"/></svg><small>07:00</small><strong>Acorda com o sol</strong><span>As cortinas abrem e o café começa.</span></div>
+                      <div class="cv-day__card"><svg><use href="#o-leaf"/></svg><small>13:00</small><strong>Economiza sozinha</strong><span>Ninguém em casa, nada ligado.</span></div>
+                      <div class="cv-day__card"><svg><use href="#o-moon"/></svg><small>22:30</small><strong>Fecha tudo</strong><span>Portas trancadas e luz baixa.</span></div>
+                    </div>
+                  </div>
+
+                  <div class="cv__sec cv-hub">
+                    <div class="cv__h">Por dentro do Hub.</div>
+                    <div class="cv-hub__stack">
+                      <div class="cv-hub__layer"><i></i><em>Base de metal</em></div>
+                      <div class="cv-hub__layer"><i><svg viewBox="0 0 100 100"><path d="M36 36h28v28H36zM44 36V14M56 36V8M44 64v22M56 64v28M36 44H12M36 56H8M64 44h24M64 56h28M44 14H26M56 92h20M12 44V26M88 44V24"/></svg></i><em>Processador</em></div>
+                      <div class="cv-hub__layer"><i></i><em>Anel de luz</em></div>
+                      <div class="cv-hub__layer"><i><svg><use href="#o-mark"/></svg></i><em>Tampa de vidro</em></div>
+                    </div>
+                  </div>
+
+                  <div class="cv__sec cv-app">
+                    <div class="cv__h">Tudo em um toque.</div>
+                    <div class="cv-app__grid">
+                      <div class="cv-app__card cv-app__temp"><span>Sala</span><svg viewBox="0 0 120 74"><path d="M12 66a48 48 0 0 1 96 0"/><path class="cv-app__arc" pathLength="1" d="M12 66a48 48 0 0 1 82-34"/></svg><strong>22°</strong></div>
+                      <div class="cv-app__card cv-app__rows"><div><svg><use href="#o-lamp"/></svg>Luz da sala<i><u></u><b></b></i></div><div><svg><use href="#o-lock"/></svg>Porta da rua<i><u></u><b></b></i></div><div><svg><use href="#o-temp"/></svg>Ar do quarto<i><u></u><b></b></i></div></div>
+                      <div class="cv-app__card cv-app__week"><span>Energia na semana</span><div><i style="--v:.62"><b></b>S</i><i style="--v:.8"><b></b>T</i><i style="--v:.54"><b></b>Q</i><i style="--v:.7"><b></b>Q</i><i style="--v:.46"><b></b>S</i><i style="--v:.95"><b></b>S</i><i style="--v:.38"><b></b>D</i></div></div>
+                    </div>
+                  </div>
+
+                  <div class="cv__sec cv-end">
+                    <div class="cv__h">Sua casa, no seu ritmo.</div>
+                    <span class="cv__btn">Quero o meu</span>
+                    <div class="cv-end__word">casavix</div>
+                    <div class="cv-end__note">Marca fictícia, criada para demonstração</div>
+                  </div>
+                </div>
+                <i class="demo__thumb"></i>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="own__body">
@@ -472,7 +517,7 @@
           <blockquote class="quote"><p>“Seu negócio já é bom. <span>Falta o mundo saber.”</span></p></blockquote>
           <div class="banner__foot">
             <p class="signature"><span class="signature__name">Reinaldo Silva</span> <span class="signature__role">Boss Assessoria</span></p>
-            <a class="btn btn--light" href="https://wa.me/5521981966803?text=Oi%2C%20Reinaldo%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20o%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener"><svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Falar com o Reinaldo</span><span class="lbl-short">Falar com o Reinaldo</span><span class="sr-only"> pelo WhatsApp</span></a>
+            <a class="btn btn--light" href="https://wa.me/5521981966803?text=Oi%2C%20Reinaldo%21%20Vi%20sua%20p%C3%A1gina%20e%20quero%20o%20diagn%C3%B3stico%20gratuito.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener"><svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Fale comigo agora</span><span class="lbl-short">Fale comigo agora</span><span class="sr-only"> pelo WhatsApp</span></a>
           </div>
         </div>
       </div>

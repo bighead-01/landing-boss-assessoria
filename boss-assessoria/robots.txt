@@ -1,5 +1,5 @@
-# Troque SEUDOMINIO.com.br pelo seu domínio real
+# Troque landing-boss-assessoria-boss-assess.vercel.app pelo seu domínio real
 User-agent: *
 Allow: /
 
-Sitemap: https://SEUDOMINIO.com.br/sitemap.xml
+Sitemap: https://landing-boss-assessoria-boss-assess.vercel.app/sitemap.xml

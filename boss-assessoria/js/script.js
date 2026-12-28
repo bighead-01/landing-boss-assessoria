@@ -1,6 +1,6 @@
 /* =========================================================
    Boss Assessoria – roteiro da página
-   1. Base: vídeo, topo, botão flutuante, perguntas, medição.
+   1. Base: vídeo, topo, perguntas, medição.
       Funciona mesmo se o GSAP não carregar.
    2. Cinema: carregamento, abertura e cenas ao rolar (GSAP).
    ========================================================= */
@@ -54,19 +54,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Botão flutuante: aparece depois da abertura, some na chamada final */
-  var floatBtn = $('.wa-float');
-  if (floatBtn) {
-    var heroIn = true, hiding = new Set();
-    var update = function () { floatBtn.classList.toggle('is-shown', !heroIn && !hiding.size); };
-    new IntersectionObserver(function (e) { heroIn = e[0].isIntersecting; update(); }, { rootMargin: '-35% 0px 0px 0px' }).observe(hero);
-    var hideIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) hiding.add(e.target); else hiding.delete(e.target); });
-      update();
-    });
-    $$('[data-hide-float]').forEach(function (el) { hideIO.observe(el); });
-  }
-
   /* Perguntas: abrem com mola e nunca ignoram um clique */
   $$('.faq__item').forEach(function (item) {
     var summary = $('summary', item), answer = $('.faq__answer', item), anim = null;
@@ -90,6 +77,51 @@
       };
     });
   });
+
+  /* Fluxo: desenha as linhas entre as peças e a logo. Funciona mesmo sem animação. */
+  var flux = { root: $('.flux'), lanes: [], down: false };
+  (function () {
+    var root = flux.root, svg = $('.flux__lines'), logo = $('.flux__logo'), grad = $('#flux-g');
+    var NS = 'http://www.w3.org/2000/svg';
+    $$('.flux__chips li').forEach(function (el) {
+      var path = d.createElementNS(NS, 'path');
+      path.setAttribute('pathLength', 1);
+      svg.appendChild(path);
+      flux.lanes.push({ el: el, path: path, out: !!el.closest('.flux__stage--out') });
+    });
+    /* posição sem contar os transforms da entrada */
+    function place(el) {
+      var x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      for (var n = el; n && n !== root; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+      return { x: x, y: y };
+    }
+    flux.draw = function () {
+      var c = place(logo), first = place(flux.lanes[0].el), top = Infinity;
+      if (!root.offsetWidth) return;
+      flux.core = c;
+      flux.down = first.y < c.y - logo.offsetHeight / 2;
+      flux.lanes.forEach(function (l) { l.p = place(l.el); l.r = l.el.offsetWidth / 2; if (l.out) top = Math.min(top, l.p.y - l.r - 8); });
+      flux.lanes.forEach(function (l) {
+        var p = l.p, m;
+        if (flux.down) {
+          /* a segunda fileira é alcançada pelo vão entre as peças da primeira */
+          m = (c.y + top) / 2;
+          l.d = l.out ? 'M' + [c.x, c.y] + 'C' + [c.x, m, p.x, m, p.x, top] + 'L' + [p.x, p.y]
+            : 'M' + [p.x, p.y] + 'C' + [p.x, (p.y + c.y) / 2 + 20, c.x, (p.y + c.y) / 2, c.x, c.y];
+        } else {
+          m = (p.x + c.x) / 2;
+          l.d = l.out ? 'M' + [c.x, c.y] + 'C' + [m, c.y, m, p.y, p.x, p.y] : 'M' + [p.x, p.y] + 'C' + [m, p.y, m, c.y, c.x, c.y];
+        }
+        l.path.setAttribute('d', l.d);
+      });
+      var last = flux.lanes[flux.lanes.length - 1].p;
+      [['x1', flux.down ? 0 : first.x], ['y1', flux.down ? first.y : 0], ['x2', flux.down ? 0 : last.x], ['y2', flux.down ? last.y : 0]].forEach(function (a) { grad.setAttribute(a[0], a[1]); });
+      if (flux.onDraw) flux.onDraw();
+    };
+    flux.draw();
+    if (window.ResizeObserver) new ResizeObserver(flux.draw).observe(root);
+    else window.addEventListener('resize', flux.draw);
+  })();
 
   /* Medição e cookies */
   var tagsLoaded = false;
@@ -217,6 +249,7 @@
     if (!h.classList.contains('loading')) { open(false); return; }
     var logo = $('.pre__logo'), img = $('img', logo), veil = $('.pre__veil'), home = $('.topbar .brand img');
     var state = { p: 0, burst: 0 }, dust = null, leaving = false, formed = false, isReady = false;
+    var meter = window.__meter;
     var box = { x: innerWidth / 2, y: innerHeight / 2, w: logo.offsetWidth };
     var paint = function (t) { if (dust) dust.draw(state.p, box, state.burst, t); };
     G.ticker.add(paint);
@@ -231,6 +264,7 @@
     function leave() {
       if (leaving) return;
       leaving = true;
+      meter.fill();
       intro.kill();
       G.set(logo, { opacity: 1 });
       pre.classList.add('is-opening');
@@ -238,6 +272,7 @@
       var reach = Math.hypot(innerWidth, innerHeight) / 2 + 80;
       G.timeline({ onComplete: finish })
         .to(state, { burst: 1, duration: 0.8, ease: 'power2.out' }, 0)
+        .to('.pre__meter', { opacity: 0, y: 16, duration: 0.25, ease: 'power2.in' }, 0)
         .fromTo(veil, { '--iris': '0px' }, { '--iris': reach + 'px', duration: 0.95, ease: 'power3.inOut' }, 0)
         .fromTo('.pre__ring', { scale: 0.1, opacity: 1 }, { scale: reach / 100, duration: 0.95, ease: 'power3.inOut' }, 0)
         .to('.pre__ring', { opacity: 0, duration: 0.3 }, 0.6)
@@ -268,9 +303,13 @@
     if (img.complete && img.naturalWidth) begin();
     else { img.addEventListener('load', begin); img.addEventListener('error', function () { formed = true; maybe(); }); }
 
-    ready.then(function () { isReady = true; maybe(); });
-    /* nunca segura a pessoa: aos 2 s a saída começa, pronta ou não */
-    setTimeout(leave, Math.max(0, 2000 - performance.now()));
+    /* só sai depois de o 100 ficar um instante na tela */
+    ready.then(function () { meter.hit('cenas'); return meter.done; }).then(function () { setTimeout(function () { isReady = true; maybe(); }, 220); });
+    meter.done.then(function () { G.fromTo('.pre__num', { scale: 1.25, color: '#FFF1CF' }, { scale: 1, color: '#E3B45C', duration: 0.4, ease: 'back.out(2)' }); });
+    /* nunca segura a pessoa: em 1,6 s o contador corre até 100 e, em 2,1 s, a saída começa, pronta ou não */
+    var left = Math.max(0, 1600 - performance.now());
+    setTimeout(meter.rush, left);
+    setTimeout(leave, left + 500);
   }
 
   /* ---------- Cena 1: abertura ---------- */
@@ -281,7 +320,7 @@
       .from('.hero__media picture, .hero__video', { scale: 1.3, duration: 2, ease: 'power2.out' }, 0)
       .from(chars, { yPercent: 120, rotationX: -100, rotation: function () { return G.utils.random(-14, 14); }, autoAlpha: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'back.out(1.8)', stagger: 0.016 }, 0.1)
       .from('.hero .eyebrow', { x: -40, autoAlpha: 0 }, 0.3)
-      .from('.topbar .brand__name, .topbar .btn', { y: -40, autoAlpha: 0, stagger: 0.1 }, 0.45)
+      .from('.topbar .brand__name', { y: -40, autoAlpha: 0, stagger: 0.1 }, 0.45)
       .from('.hero__lead', { y: 34, autoAlpha: 0 }, 0.75)
       .from('.hero .cta', { y: 60, scale: 0.7, autoAlpha: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' }, 0.9);
   }
@@ -452,85 +491,91 @@
       return function () { list.classList.remove('is-deck'); };
     });
 
-    orbit();
+    flow();
     G.from(split($('.audience')).words, { opacity: 0.14, y: 18, stagger: 0.2, ease: 'none', scrollTrigger: { trigger: '.audience', start: 'top 85%', end: 'bottom 50%', scrub: 0.4 } });
     G.from('.doubt > *', { y: 50, autoAlpha: 0, stagger: 0.12, scrollTrigger: once('.doubt') });
   }
 
-  /* ---------- Órbita: peças presas à logo por um elástico ----------
-     Cada peça tem posição e velocidade próprias: dá para arrastar, jogar e pegar no ar. */
-  function orbit() {
-    var root = $('.orbit'), svg = $('.orbit__lines'), turn = 0, pace = 1, W, H;
-    root.classList.add('is-live');
-    var chips = $$('.orbit__chips li').map(function (el, i, all) {
-      var line = d.createElementNS('http://www.w3.org/2000/svg', 'line');
-      svg.appendChild(line);
-      return { el: el, line: line, a: i / all.length * 6.283, x: 0, y: 0, vx: 0, vy: 0, held: null, s: 1 };
-    });
-    function measure() {
-      W = root.clientWidth; H = root.clientHeight;
-      chips.forEach(function (c) { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; });
-    }
-    measure();
-    chips.forEach(function (c) {
-      c.x = W / 2; c.y = H / 2;
-      var end = function () { if (!c.held) return; c.held = null; c.el.classList.remove('is-held'); };
-      c.el.addEventListener('pointerdown', function (e) {
-        if (e.button) return;
-        e.preventDefault();
-        c.el.setPointerCapture(e.pointerId);
-        var r = root.getBoundingClientRect();
-        c.held = { dx: c.x - (e.clientX - r.left), dy: c.y - (e.clientY - r.top), x: c.x, y: c.y };
-        c.el.classList.add('is-held');
-      });
-      c.el.addEventListener('pointermove', function (e) {
-        if (!c.held) return;
-        var r = root.getBoundingClientRect();
-        c.held.x = G.utils.clamp(c.w / 2, W - c.w / 2, e.clientX - r.left + c.held.dx);
-        c.held.y = G.utils.clamp(c.h / 2, H - c.h / 2, e.clientY - r.top + c.held.dy);
-      });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { c.el.addEventListener(n, end); });
-    });
-    var hover = false;
-    $('.orbit__chips').addEventListener('pointerover', function (e) { hover = !!e.target.closest('li') && e.pointerType === 'mouse'; });
-    $('.orbit__chips').addEventListener('pointerout', function () { hover = false; });
+  /* ---------- Fluxo: do anúncio até a venda ----------
+     Cada ponto de luz é um cliente: sai do anúncio, passa pela logo e chega a uma loja. */
+  function flow() {
+    var root = flux.root, canvas = $('.flux__people'), x = canvas.getContext('2d'), core = $('.flux__stage--core');
+    var ins = flux.lanes.filter(function (l) { return !l.out; }), outs = flux.lanes.filter(function (l) { return l.out; });
+    var W, H, people = [], turn = 0, open = false, STEPS = 90;
+    var hits = flux.lanes.map(function (l) { return l; }).concat({ el: core });
 
-    function step(time, ms) {
-      var dt = Math.max(1, Math.min(ms, 25)) / 1000, busy = hover || chips.some(function (c) { return c.held; });
-      pace += ((busy ? 0 : 1) - pace) * dt * 4;
-      turn += dt * 0.22 * pace;
-      var widest = Math.max.apply(null, chips.map(function (c) { return c.w; }));
-      var rx = Math.min((W - widest) / 2 - 4, 470), ry = W < 700 ? H * 0.38 : H * 0.34;
-      /* as peças se empurram para não ficar uma em cima da outra */
-      chips.forEach(function (c, i) {
-        for (var j = i + 1; j < chips.length; j++) {
-          var o = chips[j], up = 56 - Math.abs(c.y - o.y);
-          if (up <= 0 || (c.w + o.w) / 2 + 8 <= Math.abs(c.x - o.x)) continue;
-          var push = up * 900 * dt * (c.y < o.y ? -1 : 1);
-          c.vy += push; o.vy -= push;
-        }
-      });
-      chips.forEach(function (c) {
-        var a = c.a + turn, front = (Math.sin(a) + 1) / 2;
-        if (c.held) {
-          c.vx = lerp(c.vx, (c.held.x - c.x) / dt, 0.35);
-          c.vy = lerp(c.vy, (c.held.y - c.y) / dt, 0.35);
-          c.x = c.held.x; c.y = c.held.y;
-        } else {
-          c.vx += ((W / 2 + Math.cos(a) * rx - c.x) * 70 - c.vx * 5.5) * dt;
-          c.vy += ((H / 2 + Math.sin(a) * ry - c.y) * 70 - c.vy * 5.5) * dt;
-          c.x += c.vx * dt; c.y += c.vy * dt;
-        }
-        c.s += ((c.held ? 1.18 : 0.84 + front * 0.2) - c.s) * Math.min(1, dt * 12);
-        c.el.style.transform = 'translate(' + (c.x - c.w / 2).toFixed(1) + 'px,' + (c.y - c.h / 2).toFixed(1) + 'px) rotate(' + G.utils.clamp(-22, 22, c.vx / 60).toFixed(1) + 'deg) scale(' + c.s.toFixed(3) + ')';
-        c.el.style.zIndex = c.held ? 40 : front > 0.5 ? 30 : 10;
-        c.line.setAttribute('x1', W / 2); c.line.setAttribute('y1', H / 2);
-        c.line.setAttribute('x2', c.x.toFixed(1)); c.line.setAttribute('y2', c.y.toFixed(1));
+    function spark(color) {
+      var s = d.createElement('canvas'), c = s.getContext('2d'), g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      s.width = s.height = 32;
+      g.addColorStop(0, '#FFF8E6'); g.addColorStop(0.22, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(0, 0, 32, 32);
+      return s;
+    }
+    var before = spark('rgba(255,96,72,.95)'), after = spark('rgba(255,205,110,.95)');
+
+    function measure() {
+      var q = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = root.offsetWidth; H = root.offsetHeight;
+      canvas.width = W * q; canvas.height = H * q;
+      x.setTransform(q, 0, 0, q, 0, 0);
+      flux.lanes.forEach(function (l) {
+        l.len = l.path.getTotalLength(); l.pts = [];
+        for (var i = 0; i <= STEPS; i++) l.pts.push(l.path.getPointAtLength(l.len * i / STEPS));
       });
     }
-    step(0, 16);
-    ST.create({ trigger: root, start: 'top 85%', end: 'bottom top', onRefresh: measure, onToggle: function (s) { G.ticker[s.isActive ? 'add' : 'remove'](step); } });
-    G.from('.orbit__logo', { scale: 0, rotation: -40, duration: 1.4, ease: 'elastic.out(1, 0.55)', scrollTrigger: once(root, 'top 70%') });
+    flux.onDraw = measure;
+    measure();
+
+    function join(p, wait) {
+      p.from = ins[turn % ins.length]; p.to = outs[turn * 2 % outs.length]; turn++;
+      p.s = -wait; p.v = (flux.down ? 170 : 260) * G.utils.random(0.85, 1.2);
+      p.size = G.utils.random(7, 12); p.side = G.utils.random(-5, 5); p.met = false;
+      return p;
+    }
+    function dot(p, s, size, alpha) {
+      if (s < 0) return;
+      var l = s < p.from.len ? p.from : p.to, k = (s < p.from.len ? s / l.len : Math.min(1, (s - p.from.len) / l.len)) * STEPS;
+      var i = Math.min(STEPS - 1, Math.floor(k)), a = l.pts[i], b = l.pts[i + 1], f = k - i;
+      var off = p.side * Math.sin(Math.PI * k / STEPS);
+      x.globalAlpha = alpha;
+      x.drawImage(l.out ? after : before, a.x + (b.x - a.x) * f + (flux.down ? off : 0) - size, a.y + (b.y - a.y) * f + (flux.down ? 0 : off) - size, size * 2, size * 2);
+    }
+    function step(time, ms) {
+      if (!open) return;
+      var dt = Math.min(ms, 40) / 1000;
+      x.clearRect(0, 0, W, H);
+      x.globalCompositeOperation = 'lighter';
+      people.forEach(function (p) {
+        p.s += p.v * dt;
+        for (var i = 9; i >= 0; i--) dot(p, p.s - i * 7, p.size * (1 - i * 0.075), i ? 0.42 * (1 - i / 10) : 1);
+        if (!p.met && p.s > p.from.len) { p.met = true; hits[hits.length - 1].hit = 1; }
+        if (p.s > p.from.len + p.to.len - p.to.r) { p.to.hit = 1; join(p, G.utils.random(0, 160)); }
+      });
+      x.globalCompositeOperation = 'source-over';
+      hits.forEach(function (h) {
+        if (!h.hit) return;
+        h.hit = Math.max(0, h.hit - dt * 1.9);
+        h.el.style.setProperty('--hit', h.hit.toFixed(2));
+      });
+    }
+    function start() {
+      if (open) return;
+      open = true;
+      for (var i = 0; i < (innerWidth < 700 ? 14 : 22); i++) people.push(join({}, i * 48));
+    }
+    ST.create({ trigger: root, start: 'top bottom', end: 'bottom top', onToggle: function (s) { G.ticker[s.isActive ? 'add' : 'remove'](step); } });
+
+    /* Entrada: anúncios, linhas até a logo, logo, linhas até as lojas */
+    var el = function (l) { return l.el; }, line = function (l) { return l.path; };
+    G.set('.flux__lines path', { strokeDasharray: 1.02, strokeDashoffset: 1.02 });
+    G.timeline({ scrollTrigger: once('.flux__stages', 'top 78%') })
+      .from(ins.map(el), { scale: 0, rotation: -40, duration: 0.8, ease: 'back.out(2)', stagger: 0.12 }, 0.15)
+      .from('.flux__label', { y: 24, autoAlpha: 0, duration: 0.5, stagger: 0.5 }, 0.3)
+      .to(ins.map(line), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.in', stagger: 0.08 }, 0.55)
+      .from('.flux__logo', { scale: 0.2, rotation: -14, autoAlpha: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' }, 1)
+      .to(outs.map(line), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', stagger: 0.05 }, 1.25)
+      .from(outs.map(el), { scale: 0, rotation: 30, duration: 0.9, ease: 'back.out(2)', stagger: 0.08 }, 1.5)
+      .add(start, 1.5);
   }
 
   /* ---------- Sobre ---------- */
@@ -551,7 +596,7 @@
     G.fromTo('.banner', { clipPath: 'inset(8% 7% 8% 7% round 44px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.banner', start: 'top 95%', end: 'top 25%', scrub: 0.4 } });
     G.from(split($('.quote p'), 'chars').chars, { opacity: 0.1, yPercent: 45, rotation: 10, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.quote', start: 'top 80%', end: 'bottom 60%', scrub: 0.5 } });
     G.timeline({ scrollTrigger: once('.banner__foot', 'top 90%') })
-      .fromTo('.signature__name', { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.7, ease: 'power1.inOut' })
+      .fromTo('.signature__name', { clipPath: 'inset(-60% 100% -60% -10%)' }, { clipPath: 'inset(-60% -20% -60% -10%)', duration: 1.7, ease: 'power1.inOut' })
       .from('.signature__role, .banner .btn', { y: 30, autoAlpha: 0, stagger: 0.15 }, 0.7);
   }
 
@@ -619,7 +664,6 @@
       stagger: { each: 0.012, from: 'random' }, scrollTrigger: once('.final h2')
     });
     G.from('.final__lead, .final .cta', { y: 50, autoAlpha: 0, stagger: 0.15, scrollTrigger: once('.final__lead', 'top 92%') });
-    G.fromTo('.final__sign', { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.6, ease: 'power1.inOut', scrollTrigger: once('.final__sign', 'top 96%') });
   }
 
   /* ---------- Mouse: botões magnéticos, cenas em 3D, profundidade ---------- */
@@ -683,6 +727,12 @@
   var picture = poster.decode ? poster.decode().catch(function () {}) : null;
   var late = !h.classList.contains('loading');   // chegou tarde: a página já está à mostra
 
+  if (!late) {
+    window.__meter.hit('animacoes');
+    fonts.then(function () { window.__meter.hit('fontes'); });
+    Promise.resolve(picture).then(function () { window.__meter.hit('foto'); });
+  }
+
   /* As fontes precisam chegar antes de dividir os textos em letras */
   var built = fonts.then(function () {
     try {
@@ -697,7 +747,7 @@
       ctx.revert();
       opening = null;
       h.classList.remove('loading');
-      $$('.is-reel, .is-deck, .is-live').forEach(function (el) { el.classList.remove('is-reel', 'is-deck', 'is-live'); });
+      $$('.is-reel, .is-deck').forEach(function (el) { el.classList.remove('is-reel', 'is-deck'); });
       if (window.console) console.error(err);
     }
   });

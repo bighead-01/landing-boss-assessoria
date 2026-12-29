@@ -4,7 +4,6 @@
    As animações ficam em js/script.js. Sem JavaScript, tudo
    continua visível.
    ========================================================= */
-@font-face { font-family: "Brittany Signature"; src: url("../assets/fonts/BrittanySignature.ttf") format("truetype"); font-display: swap; }
 @property --iris { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 :root {
@@ -14,7 +13,7 @@
   --cream: #F5E9DA; --muted: #BDB0AC; --text: #DCCFC9;
   --line: rgba(227, 180, 92, .2);
   --font: "Archivo", "Arial Narrow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --sign: "Brittany Signature", "Segoe Script", cursive;
+  --sign: "Ms Madi", "Segoe Script", cursive;
   --radius: 22px; --gutter: 1.25rem; --header-h: 68px;
   --out: cubic-bezier(.23, 1, .32, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);

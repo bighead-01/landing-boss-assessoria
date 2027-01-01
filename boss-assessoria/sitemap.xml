@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Troque landing-boss-assessoria-boss-assess.vercel.app pelo seu domínio real -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://landing-boss-assessoria-boss-assess.vercel.app/</loc>
+    <loc>https://bossassessoria.com.br/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://landing-boss-assessoria-boss-assess.vercel.app/politica-de-privacidade.html</loc>
+    <loc>https://bossassessoria.com.br/politica-de-privacidade.html</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.3</priority>
   </url>

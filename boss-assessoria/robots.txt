@@ -1,5 +1,4 @@
-# Troque landing-boss-assessoria-boss-assess.vercel.app pelo seu domínio real
 User-agent: *
 Allow: /
 
-Sitemap: https://landing-boss-assessoria-boss-assess.vercel.app/sitemap.xml
+Sitemap: https://bossassessoria.com.br/sitemap.xml
